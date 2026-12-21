@@ -1,6 +1,6 @@
 # Lab — Windows Server 2025 com Active Directory
 
-Laboratório de estudos com um controlador de domínio no Hyper-V: domínio **lab.internal**, estrutura de OUs, usuários e grupos, política de senha e bloqueio por GPO, e o atendimento completo de um chamado de **usuário bloqueado**.
+Laboratório de estudos com um controlador de domínio no Hyper-V: domínio **lab.internal**, estrutura de OUs, usuários e grupos, política de senha e bloqueio por GPO, o atendimento completo de um chamado de **usuário bloqueado** e o **monitoramento do DC pelo Zabbix**, com um incidente simulado de DNS parado.
 
 > **Status:** versão 2 montada em dez/2026 (Windows Server 2025, com prints). A versão 1, de out/2026, está registrada no fim deste arquivo.
 
@@ -16,7 +16,7 @@ O DC roda na mesma rede do [lab-noc-zabbix](https://github.com/derickroott/lab-n
 |---|---|
 | Virtualização | Hyper-V, VM geração 2 |
 | Sistema | Windows Server 2025 Standard Evaluation (Desktop Experience) |
-| Recursos | 2 vCPU · 4 GB (memória dinâmica) · disco de 60 GB |
+| Recursos | 8 vCPU · 4 GB · disco de 60 GB |
 | Nome do servidor | `DCO1` (ver [problemas e soluções](docs/06-problemas-e-solucoes.md)) |
 | IP | 10.10.10.10/24 · gateway 10.10.10.1 |
 | DNS | 10.10.10.10 (o próprio DC) · alternativo 1.1.1.1 |
@@ -36,6 +36,7 @@ O DC roda na mesma rede do [lab-noc-zabbix](https://github.com/derickroott/lab-n
 | Política de senha e de bloqueio na Default Domain Policy | [docs/02-gpo-senhas.md](docs/02-gpo-senhas.md) |
 | Chamado simulado: usuário bloqueado | [docs/05-caso-usuario-bloqueado.md](docs/05-caso-usuario-bloqueado.md) |
 | Problemas encontrados e como foram resolvidos | [docs/06-problemas-e-solucoes.md](docs/06-problemas-e-solucoes.md) |
+| Monitoramento pelo Zabbix e incidente de DNS parado | [docs/07-monitoramento-zabbix.md](docs/07-monitoramento-zabbix.md) |
 
 Conceitos de DNS/DHCP e compartilhamentos (da versão 1): [docs/03-dns-dhcp.md](docs/03-dns-dhcp.md) e [docs/04-compartilhamentos-ntfs.md](docs/04-compartilhamentos-ntfs.md).
 
@@ -86,6 +87,22 @@ Detalhes: [docs/05-caso-usuario-bloqueado.md](docs/05-caso-usuario-bloqueado.md)
 
 ---
 
+## Monitoramento pelo Zabbix
+
+O DC é monitorado pelo Zabbix do [lab-noc-zabbix](https://github.com/derickroott/lab-noc-zabbix), com o agente em modo ativo: CPU, memória, disco e os serviços do Windows, incluindo o **DNS Server**.
+
+![DC01 em verde no Zabbix](evidencias/16-zabbix-hosts-dc01.png)
+
+Para conectar, foi preciso resolver dois problemas: a **máscara de rede** errada (`/32`) e o **nome** com que o agente se apresentava (`DCO1` × `DC01`).
+
+**Incidente simulado:** serviço DNS parado. Alerta "Average" no Zabbix, mas chamado com **prioridade alta**, porque sem DNS nenhum usuário do domínio consegue fazer login. Serviço restabelecido em 4 minutos.
+
+![Alerta e resolução do DNS parado](evidencias/18-inc0003-dns-parado.png)
+
+Detalhes: [docs/07-monitoramento-zabbix.md](docs/07-monitoramento-zabbix.md)
+
+---
+
 ## Certificação relacionada
 
 Microsoft Applied Skills — *Administer Active Directory Domain Services* (2026).
@@ -95,7 +112,8 @@ Microsoft Applied Skills — *Administer Active Directory Domain Services* (2026
 - [ ] Pasta compartilhada com permissão NTFS por grupo
 - [ ] Estação cliente Windows ingressada no domínio (login dos usuários e GPO na prática)
 - [ ] Teste de expiração de conta
-- [ ] DC monitorado pelo Zabbix do [lab-noc-zabbix](https://github.com/derickroott/lab-noc-zabbix)
+- [x] DC monitorado pelo Zabbix do [lab-noc-zabbix](https://github.com/derickroott/lab-noc-zabbix)
+- [ ] Incidente de DC fora do ar
 
 ---
 

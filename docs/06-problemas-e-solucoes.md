@@ -8,6 +8,8 @@
 | Sem rede: `Media disconnected` e *General failure* no ping | Adaptador da VM **não conectado** a nenhum switch (padrão do assistente) | Configurações da VM → Adaptador de Rede → switch `LAB-NAT` |
 | Ctrl+Alt+Del abria a tela do notebook | O atalho é capturado pelo sistema do host | **Ctrl+Alt+End**, ou menu Ação → Ctrl+Alt+Delete na janela da VM |
 | Usuário comum não consegue entrar no DC | Proteção padrão: só administradores fazem login local num controlador de domínio | Comportamento esperado; usuários entram nas estações do domínio |
+| DC com internet, mas sem alcançar o Zabbix (10.10.10.20) | Máscara `255.255.255.255`: o DC tratava todo IP como rede remota | Máscara `255.255.255.0` nas propriedades do IPv4 |
+| DC cinza no Zabbix com a rede ok | O agente usava o nome do Windows, `DCO1`, e o host no Zabbix é `DC01` | Uma única linha `Hostname=DC01` no `zabbix_agent2.conf` e reiniciar o agente |
 
 ## Diagnóstico por camadas: `Media disconnected`
 
@@ -24,7 +26,9 @@ A primeira linha do `ipconfig` já apontou a camada física: o "cabo" virtual da
 
 Na hora de renomear, foi digitada a **letra O** no lugar do zero: o servidor ficou `DCO1`, e não `DC01`. O erro só apareceu depois da promoção, na tela de login (*"Type DCO1\local user name"*).
 
-Decisão: **manter e documentar**. Tudo funciona igual, porque clientes e monitoramento usam IP e domínio. Renomear um controlador de domínio exige um procedimento próprio, por isso, em produção, o padrão de nomenclatura se confere **antes** da promoção.
+Decisão: **manter e documentar**. Clientes e usuários usam o IP e o domínio, então nada muda para eles. Renomear um controlador de domínio exige um procedimento próprio, por isso, em produção, o padrão de nomenclatura se confere **antes** da promoção.
+
+**Efeito colateral encontrado depois:** o agente do Zabbix, quando não tem a linha `Hostname=` valendo, usa o nome do Windows. Ele se apresentou como `DCO1` e o Zabbix, que esperava `DC01`, ignorou os dados até o nome ser fixado no arquivo de configuração ([docs/07](07-monitoramento-zabbix.md)).
 
 ## Senha
 

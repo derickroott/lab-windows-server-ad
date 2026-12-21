@@ -19,3 +19,8 @@ Prints da versão 2 (dez/2026). Todos com o mesmo tamanho (1280×800) e sem senh
 | `13-senha-alterada.png` | Troca de senha no primeiro login |
 | `14-login-negado-no-dc.png` | Login de usuário comum negado no DC (comportamento esperado) |
 | `15-boot-dvd-falhou.png` | Boot pelo DVD falhou (tecla não apertada a tempo) |
+| `16-zabbix-hosts-dc01.png` | Hosts do Zabbix com o DC01 em verde e 73 itens coletando |
+| `17-zabbix-item-dns.png` | Item do serviço DNS Server criado pela descoberta |
+| `18-inc0003-dns-parado.png` | Alerta do DNS parado e resolução 4 minutos depois |
+| `19-dc01-ping-arp-falha.png` | Ping ao Zabbix sem resposta e ARP sem o 10.10.10.20 (máscara errada) |
+| `20-agente-nome-dco1.png` | `agent.hostname` retornando `DCO1` |
