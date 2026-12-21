@@ -1,5 +1,7 @@
 # Compartilhamentos e permissões NTFS
 
+> Conteúdo da versão 1 (out/2026, domínio `lab.local`). Ainda não refeito na versão 2.
+
 ## O que foi feito
 
 - Criados **compartilhamentos de arquivos** no servidor.

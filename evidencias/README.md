@@ -1,12 +1,21 @@
 # Evidências
 
-A primeira versão do lab foi desativada antes de os prints serem salvos. Os prints entram aqui na próxima versão (DC01), sem senhas, tokens ou dados pessoais.
+Prints da versão 2 (dez/2026). Todos com o mesmo tamanho (1280×800) e sem senhas ou dados pessoais.
 
-| Arquivo | O que mostra | Status |
-|---|---|---|
-| `01-ad-ous.png` | Estrutura de OUs, usuários e grupos | A adicionar |
-| `02-gpo-senha.png` | Política de senha e bloqueio | A adicionar |
-| `03-conta-bloqueada.png` | Teste de bloqueio de conta | A adicionar |
-| `04-dns-zona.png` | Zona lab.local e registros | A adicionar |
-| `05-dhcp-escopo.png` | Escopo e reservas DHCP | A adicionar |
-| `06-ntfs.png` | Permissões NTFS de um compartilhamento | A adicionar |
+| Arquivo | O que mostra |
+|---|---|
+| `01-local-server.png` | Server Manager: nome, domínio lab.internal, IP 10.10.10.10 e fuso de Brasília |
+| `02-tracert-dc01.png` | tracert do DC até o 8.8.8.8, passando pelo NAT do lab |
+| `03-promocao-ad.png` | Promoção a controlador de domínio em andamento |
+| `04-ous.png` | OUs Usuarios (TI, Financeiro, RH), Grupos e Computadores |
+| `05-usuarios-ti.png` | Usuários da OU TI |
+| `06-grupos.png` | Grupos GP_TI, GP_Financeiro e GP_RH |
+| `07-membros-gp-ti.png` | Membros do GP_TI |
+| `08-politica-senha.png` | Password Policy na Default Domain Policy |
+| `09-politica-bloqueio.png` | Account Lockout Policy |
+| `10-conta-bloqueada.png` | Conta bloqueada depois de 5 senhas erradas |
+| `11-desbloqueio.png` | Unlock account no AD |
+| `12-evento-4740.png` | Evento 4740 do bloqueio no Event Viewer |
+| `13-senha-alterada.png` | Troca de senha no primeiro login |
+| `14-login-negado-no-dc.png` | Login de usuário comum negado no DC (comportamento esperado) |
+| `15-boot-dvd-falhou.png` | Boot pelo DVD falhou (tecla não apertada a tempo) |

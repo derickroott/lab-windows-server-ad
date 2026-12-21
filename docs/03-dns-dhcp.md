@@ -1,5 +1,7 @@
 # DNS e DHCP
 
+> Conteúdo da versão 1 (out/2026, domínio `lab.local`). Ainda não refeito na versão 2.
+
 ## O que foi feito
 
 - **DNS:** configuradas zonas e registros do domínio `lab.local`.
